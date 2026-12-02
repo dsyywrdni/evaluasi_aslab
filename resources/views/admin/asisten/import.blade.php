@@ -60,79 +60,8 @@
             <h4 style="font-size:14px;font-weight:700;color:#2e1065;margin:0;">Panduan Format File Excel</h4>
         </div>
 
-        <p style="font-size:12px;color:#64748b;margin:0 0 12px;">
-            Pastikan baris pertama file adalah <strong>header kolom</strong> sesuai nama berikut (huruf kecil, tanpa spasi ekstra):
-        </p>
-
-        <div style="overflow-x:auto;">
-            <table style="width:100%;border-collapse:collapse;font-size:12px;">
-                <thead>
-                    <tr style="background:#f5f3ff;">
-                        <th style="padding:8px 12px;text-align:left;border:1px solid #e9d5ff;font-weight:700;color:#5b21b6;">Kolom</th>
-                        <th style="padding:8px 12px;text-align:left;border:1px solid #e9d5ff;font-weight:700;color:#5b21b6;">Keterangan</th>
-                        <th style="padding:8px 12px;text-align:center;border:1px solid #e9d5ff;font-weight:700;color:#5b21b6;">Wajib?</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td style="padding:7px 12px;border:1px solid #ede9fe;"><code>no</code></td>
-                        <td style="padding:7px 12px;border:1px solid #ede9fe;color:#64748b;">Nomor urut (dipakai untuk membuat kode otomatis)</td>
-                        <td style="padding:7px 12px;border:1px solid #ede9fe;text-align:center;color:#64748b;">—</td>
-                    </tr>
-                    <tr style="background:#faf9ff;">
-                        <td style="padding:7px 12px;border:1px solid #ede9fe;"><code>nama</code></td>
-                        <td style="padding:7px 12px;border:1px solid #ede9fe;color:#64748b;">Nama lengkap asisten</td>
-                        <td style="padding:7px 12px;border:1px solid #ede9fe;text-align:center;">
-                            <span class="badge-purple" style="font-size:10px;padding:2px 7px;">Wajib</span>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td style="padding:7px 12px;border:1px solid #ede9fe;"><code>nim</code></td>
-                        <td style="padding:7px 12px;border:1px solid #ede9fe;color:#64748b;">Nomor Induk Mahasiswa</td>
-                        <td style="padding:7px 12px;border:1px solid #ede9fe;text-align:center;color:#64748b;">—</td>
-                    </tr>
-                    <tr style="background:#faf9ff;">
-                        <td style="padding:7px 12px;border:1px solid #ede9fe;"><code>kode_asisten</code></td>
-                        <td style="padding:7px 12px;border:1px solid #ede9fe;color:#64748b;">Kode unik asisten (mis. <code>A01</code>). Jika kosong, dibuat otomatis dari kolom <code>no</code>.</td>
-                        <td style="padding:7px 12px;border:1px solid #ede9fe;text-align:center;color:#64748b;">—</td>
-                    </tr>
-                    <tr>
-                        <td style="padding:7px 12px;border:1px solid #ede9fe;"><code>email</code></td>
-                        <td style="padding:7px 12px;border:1px solid #ede9fe;color:#64748b;">Email asisten. Jika kosong, dibuat otomatis dari nama (<code>nama@wicida.ac.id</code>).</td>
-                        <td style="padding:7px 12px;border:1px solid #ede9fe;text-align:center;color:#64748b;">—</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-        <div style="margin-top:14px;padding:10px 14px;background:#f5f3ff;border-radius:8px;border-left:3px solid #7c3aed;">
-            <p style="font-size:11px;color:#5b21b6;margin:0;line-height:1.6;">
-                <strong>Catatan:</strong>
-                Import bersifat idempotent — aman dijalankan ulang. Asisten yang sudah ada (berdasarkan <code>kode_asisten</code> atau <code>email</code>) akan diperbarui datanya, bukan diduplikasi. Password default: <code>password123</code>.
-            </p>
-        </div>
-
-        <div style="margin-top:12px;padding:10px 14px;background:#fef9c3;border-radius:8px;border-left:3px solid #ca8a04;">
-            <p style="font-size:11px;color:#854d0e;margin:0;"><strong>Contoh baris data:</strong></p>
-            <div style="overflow-x:auto;margin-top:6px;">
-                <table style="font-size:11px;border-collapse:collapse;">
-                    <tr style="background:#fef3c7;">
-                        <td style="padding:4px 10px;border:1px solid #fde68a;font-weight:700;">no</td>
-                        <td style="padding:4px 10px;border:1px solid #fde68a;font-weight:700;">nama</td>
-                        <td style="padding:4px 10px;border:1px solid #fde68a;font-weight:700;">nim</td>
-                        <td style="padding:4px 10px;border:1px solid #fde68a;font-weight:700;">kode_asisten</td>
-                        <td style="padding:4px 10px;border:1px solid #fde68a;font-weight:700;">email</td>
-                    </tr>
-                    <tr>
-                        <td style="padding:4px 10px;border:1px solid #fde68a;">1</td>
-                        <td style="padding:4px 10px;border:1px solid #fde68a;">Budi Santoso</td>
-                        <td style="padding:4px 10px;border:1px solid #fde68a;">2021001</td>
-                        <td style="padding:4px 10px;border:1px solid #fde68a;">A01</td>
-                        <td style="padding:4px 10px;border:1px solid #fde68a;">budisantoso@wicida.ac.id</td>
-                    </tr>
-                </table>
-            </div>
-        </div>
-    </div>
+        <a href="/template_import_aslab.xlsx" class="btn-primary" style="width:100%;margin-top:4px;display:flex;align-items:center;justify-content:center;gap:6px;">
+            <i data-lucide="download" style="width:15px;height:15px;"></i> Download Template
+        </a>
 </div>
 @endsection

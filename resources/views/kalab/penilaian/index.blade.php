@@ -12,7 +12,7 @@
         </div>
 
         <!-- Indikator Rekap & Tombol Import -->
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2" style="justify-content: end;">
             <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-purple-50 text-purple-800 text-xs font-bold rounded-xl border border-purple-100">
                 <i data-lucide="users" class="w-3.5 h-3.5 text-purple-600"></i>
                 Total: {{ $aslabs->count() }} Asisten

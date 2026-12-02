@@ -119,6 +119,9 @@
             overflow-x: hidden;
             transition: 0.5s;
         }
+        #logout-container{
+            display: none;
+        }
         nav{
             overflow-x: hidden;
         }
@@ -195,10 +198,10 @@
                class="sidebar-link {{ request()->routeIs('kalab.penilaian.index','kalab.penilaian.create') ? 'active' : '' }}">
                 <i data-lucide="clipboard-pen" class="icon"></i> <span class="link-text">Input Penilaian</span>
             </a>
-            <a href="{{ route('kalab.penilaian.hasil') }}"
+            <!-- <a href="{{ route('kalab.penilaian.hasil') }}"
                class="sidebar-link {{ request()->routeIs('kalab.penilaian.hasil','kalab.penilaian.detail') ? 'active' : '' }}">
                 <i data-lucide="bar-chart-3" class="icon"></i> <span class="link-text">Hasil Rangking</span>
-            </a>
+            </a> -->
 
             <a href="{{ route('admin.asisten.index') }}"
                class="sidebar-link {{ request()->routeIs('admin.asisten.*') ? 'active' : '' }}">
@@ -236,7 +239,7 @@
         @if(Auth::check())
         <div style="padding:12px 10px; border-top:1px solid rgba(196,181,253,.15);">
             <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(139,92,246,.15);border-radius:12px;padding:10px 12px;">
-                <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+                <div id="logout-container" style="align-items:center;gap:8px;min-width:0;">
                     <div style="width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#8b5cf6,#6d28d9);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#fff;flex-shrink:0;border:1.5px solid rgba(196,181,253,.3);">
                         {{ strtoupper(substr(Auth::user()->name,0,1)) }}
                     </div>
@@ -331,6 +334,7 @@
                 linkTextArr.forEach(el => {
                     el.style.opacity = "1";
                 })
+                document.getElementById("logout-container").style.display= "flex";
                 document.getElementById("title-container").style.display = "block";
                 status = "open";
             } else {
@@ -341,6 +345,7 @@
                 linkTextArr.forEach(el => {
                     el.style.opacity = "0";
                 })
+                document.getElementById("logout-container").style.display= "none";
                 document.getElementById("title-container").style.display = "none";
                 status = "close";
             }
