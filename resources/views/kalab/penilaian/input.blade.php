@@ -4,11 +4,8 @@
 <div class="w-full max-w-7xl mx-auto space-y-6 pb-20">
 
     {{-- Header Asisten --}}
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col sm:flex-row sm:items-center justify-start gap-4">
         <div class="flex items-center gap-4">
-            <div class="w-14 h-14 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center shrink-0 border border-purple-200 shadow-sm">
-                <i data-lucide="user-check" class="w-7 h-7"></i>
-            </div>
             <div>
                 <div class="flex items-center gap-2">
                     <span class="text-[11px] font-bold uppercase tracking-wider text-purple-700 bg-purple-50 px-2.5 py-0.5 rounded-md border border-purple-100">
@@ -34,11 +31,7 @@
                 </p>
             </div>
         </div>
-        <a href="{{ route('kalab.penilaian.index') }}"
-           class="inline-flex items-center justify-center gap-2 text-xs font-semibold px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-purple-50 hover:text-purple-700 hover:border-purple-200 transition">
-            <i data-lucide="arrow-left" class="w-4 h-4"></i>
-            Kembali ke Daftar
-        </a>
+       
     </div>
 
     {{-- Errors --}}
@@ -251,7 +244,7 @@ function toggleRubrikKalab(id) {
 }
  function pickGrade(elem){
         const gradeNumber = elem.parentElement.querySelector(".grade-number");
-        const pickedGrade = document.querySelectorAll(".picked");
+        const pickedGrade = elem.parentElement.parentElement.querySelectorAll(".picked");
         Array.from(pickedGrade).forEach(p => p.classList.remove("picked"));
         gradeNumber.classList.add("picked");
         
