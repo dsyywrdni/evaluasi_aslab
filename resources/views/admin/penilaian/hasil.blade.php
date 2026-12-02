@@ -78,7 +78,7 @@
                     <span class="font-bold text-slate-800 font-mono text-sm">4,50 – 5,00</span>
                 </div>
                 <span class="px-2.5 py-1 bg-emerald-100 text-emerald-800 text-xs font-bold rounded-lg border border-emerald-200">
-                    Pengembangan
+                    Pelatihan
                 </span>
             </div>
 
@@ -88,7 +88,7 @@
                     <span class="font-bold text-slate-800 font-mono text-sm">4,00 – 4,49</span>
                 </div>
                 <span class="px-2.5 py-1 bg-emerald-100 text-emerald-800 text-xs font-bold rounded-lg border border-emerald-200">
-                    Pengembangan
+                    Pelatihan
                 </span>
             </div>
 
@@ -98,7 +98,7 @@
                     <span class="font-bold text-slate-800 font-mono text-sm">3,50 – 3,99</span>
                 </div>
                 <span class="px-2.5 py-1 bg-amber-100 text-amber-800 text-xs font-bold rounded-lg border border-amber-200">
-                    Pelatihan
+                    Pembinaan 
                 </span>
             </div>
 
@@ -108,7 +108,7 @@
                     <span class="font-bold text-slate-800 font-mono text-sm">&lt; 3,50</span>
                 </div>
                 <span class="px-2.5 py-1 bg-amber-100 text-amber-800 text-xs font-bold rounded-lg border border-amber-200">
-                    Pelatihan
+                    Pembinaan
                 </span>
             </div>
         </div>
@@ -132,7 +132,7 @@
                         <th class="py-4 px-4 text-center">Rank</th>
                         <th class="py-4 px-4 text-center">Kode</th>
                         <th class="py-4 px-6">Nama Asisten</th>
-                        <th class="py-4 px-4 text-center">Status</th>
+                        
 
                         @foreach($kriterias as $k)
                             <th class="py-4 px-4 text-center">
@@ -176,20 +176,6 @@
                                 {{ $row['aslab']->name }}
                             </td>
 
-                            <!-- Status Penilaian -->
-                            <td class="py-4 px-4 text-center whitespace-nowrap">
-                                @if($row['is_evaluated'])
-                                    <span class="inline-flex items-center gap-1 px-3 py-1 bg-emerald-100 text-emerald-800 text-xs font-bold rounded-full whitespace-nowrap border border-emerald-200">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-                                        Sudah Dinilai
-                                    </span>
-                                @else
-                                    <span class="inline-flex items-center gap-1 px-3 py-1 bg-rose-100 text-rose-800 text-xs font-bold rounded-full whitespace-nowrap border border-rose-200">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span>
-                                        Belum Dinilai
-                                    </span>
-                                @endif
-                            </td>
 
                             <!-- Nilai Per Kriteria -->
                             @foreach($kriterias as $k)
@@ -206,15 +192,15 @@
                             <!-- Kategori Rekomendasi -->
                             <td class="py-4 px-4 text-center whitespace-nowrap">
                                 @if($row['is_evaluated'] && !empty($row['kategori']))
-                                    @if($row['kategori'] === 'Pengembangan')
+                                    @if($row['kategori'] === 'Pelatihan')
                                         <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 text-emerald-700 text-xs font-bold rounded-full border border-emerald-200">
                                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                                            Pengembangan
+                                            Pelatihan
                                         </span>
                                     @else
                                         <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-50 text-amber-700 text-xs font-bold rounded-full border border-amber-200">
                                             <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-                                            Pelatihan
+                                            Pembinaan
                                         </span>
                                     @endif
                                 @else

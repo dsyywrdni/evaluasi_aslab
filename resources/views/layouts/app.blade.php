@@ -139,6 +139,9 @@
         #title-container{
             display: none;
         }
+        .picked{
+            color: white !important;
+        }
         @media screen and (max-width: 792px) {
             #header{
                 flex-direction: column;
@@ -161,10 +164,8 @@
 </head>
 <body class="flex h-screen overflow-hidden">
 
-    {{-- =========== SIDEBAR =========== --}}
     <aside id="sidebar" style="background:linear-gradient(175deg,#3b0764 0%,#4c1d95 60%,#2e1065 100%); display:flex; flex-direction:column; flex-shrink:0; z-index:30; box-shadow:4px 0 24px rgba(109,40,217,.18);">
 
-        {{-- Brand --}}
         <div style="padding:20px 12px 16px; border-bottom:1px solid rgba(196,181,253,.15);">
             <div style="display:flex; align-items:center; gap:10px;">
                 <div style="width:42px;height:42px;border-radius:12px;background:#fff;padding:4px;flex-shrink:0;border:1.5px solid rgba(196,181,253,.3);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.12);">

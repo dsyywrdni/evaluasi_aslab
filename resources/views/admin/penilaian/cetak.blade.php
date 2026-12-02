@@ -187,7 +187,7 @@
                             <td class="py-2.5 px-3 border border-slate-300 text-center font-bold text-slate-900 bg-slate-50/50">
                                 {{ number_format($row['grand_total'], 3) }}
                             </td>
-                            <td class="py-2.5 px-3 border border-slate-300 text-center font-bold {{ ($row['kategori'] ?? '') === 'Pengembangan' ? 'text-emerald-700' : 'text-amber-700' }}">
+                            <td class="py-2.5 px-3 border border-slate-300 text-center font-bold {{ ($row['kategori'] ?? '') === 'Pelatihan' ? 'text-emerald-700' : 'text-amber-700' }}">
                                 {{ $row['kategori'] ?? '-' }}
                             </td>
                         </tr>
@@ -208,10 +208,10 @@
                 Keterangan Rentang Nilai Akhir & Kategori Evaluasi:
             </p>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
-                <div>• <strong>4,50 – 5,00</strong> : Pengembangan</div>
-                <div>• <strong>4,00 – 4,49</strong> : Pengembangan</div>
-                <div>• <strong>3,50 – 3,99</strong> : Pelatihan</div>
-                <div>• <strong>&lt; 3,50</strong> : Pelatihan</div>
+                <div>• <strong>4,50 – 5,00</strong> : Pelatihan</div>
+                <div>• <strong>4,00 – 4,49</strong> : Pelatihan</div>
+                <div>• <strong>3,50 – 3,99</strong> : Pembinaan</div>
+                <div>• <strong>&lt; 3,50</strong> : Pembinaan</div>
             </div>
         </div>
 

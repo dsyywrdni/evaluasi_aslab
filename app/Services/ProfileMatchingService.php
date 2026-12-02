@@ -29,11 +29,7 @@ class ProfileMatchingService
         return $map[$gap] ?? 1.0;
     }
 
-    /**
-     * Perhitungan Profile Matching per semester.
-     * Rumus GAP, NCF/NSF, dan bobot tetap sama; yang berubah hanya sumber datanya
-     * (kriteria, asisten, dan nilai semuanya difilter per semester).
-     */
+
     public function calculate($semesterId = null)
     {
         // 1. Tentukan semester lebih dulu (sebelum dipakai di query)
@@ -165,7 +161,7 @@ class ProfileMatchingService
             return null;
         }
 
-        return ((float)$grandTotal >= 4.00) ? 'Pelatihan' : 'Pengembangan';
+        return ((float)$grandTotal >= 4.00) ? 'Pelatihan' : 'Pembinaan';
     }
 
     /**

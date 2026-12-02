@@ -134,25 +134,26 @@
                                 <div class="grid grid-cols-5 gap-2 sm:gap-2.5 w-full">
                                     @for($s = 1; $s <= 5; $s++)
                                     @php $isSelected = ($existingVal !== null && (int)$existingVal === $s); @endphp
-                                    <div class="relative">
+                                    <div class="relative" style="text-align:center;">
                                         <input type="radio" 
                                                id="nilai_{{ $sub->id }}_{{ $s }}" 
                                                name="nilai[{{ $sub->id }}]" 
                                                value="{{ $s }}"
                                                class="sr-only peer"
                                                {{ $isSelected ? 'checked' : '' }}
+                                               onclick="pickGrade(this)"
                                                required>
                                         <label for="nilai_{{ $sub->id }}_{{ $s }}"
                                                class="flex flex-col items-center justify-center py-2.5 px-1 rounded-xl border-2 border-slate-200 bg-white cursor-pointer select-none transition-all duration-150
                                                       hover:border-purple-400 hover:bg-purple-50/60
                                                       peer-checked:bg-purple-700 peer-checked:border-purple-700 peer-checked:text-white peer-checked:shadow-md peer-checked:shadow-purple-300/40">
-                                            <span class="text-base sm:text-lg font-extrabold text-slate-800 peer-checked:text-white leading-tight transition-colors">
+                                            <span class="{{$isSelected ? 'picked' : ''}} grade-number text-base sm:text-lg font-extrabold text-slate-800 peer-checked:text-white leading-tight transition-colors">
                                                 {{ $s }}
                                             </span>
-                                            <span class="text-[10px] font-medium text-slate-500 peer-checked:text-purple-100 text-center leading-tight transition-colors truncate w-full mt-0.5">
-                                                {{ $scoreLabels[$s] }}
-                                            </span>
                                         </label>
+                                        <span class="text-[10px] font-medium text-slate-500 text-center leading-tight transition-colors truncate w-full mt-0.5">
+                                            {{ $scoreLabels[$s] }}
+                                        </span>
                                     </div>
                                     @endfor
                                 </div>
@@ -248,6 +249,13 @@ function toggleRubrikKalab(id) {
     }
     if (window.lucide) lucide.createIcons();
 }
+ function pickGrade(elem){
+        const gradeNumber = elem.parentElement.querySelector(".grade-number");
+        const pickedGrade = document.querySelectorAll(".picked");
+        Array.from(pickedGrade).forEach(p => p.classList.remove("picked"));
+        gradeNumber.classList.add("picked");
+        
+    }
 
 // Handler Counter & Submit State
 (function () {
