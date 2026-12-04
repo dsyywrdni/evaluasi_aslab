@@ -74,7 +74,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
             <div class="flex items-center justify-between px-3.5 py-2.5 bg-emerald-50/50 border border-emerald-200 rounded-xl">
                 <div>
-                    <span class="block text-[11px] text-slate-500 font-medium">Rentang Nilai</span>
+                    <span class="block text-[11px] text-slate-500 font-medium">Sangat Baik</span>
                     <span class="font-bold text-slate-800 font-mono text-sm">4,50 – 5,00</span>
                 </div>
                 <span class="px-2.5 py-1 bg-emerald-100 text-emerald-800 text-xs font-bold rounded-lg border border-emerald-200">
@@ -84,7 +84,7 @@
 
             <div class="flex items-center justify-between px-3.5 py-2.5 bg-emerald-50/50 border border-emerald-200 rounded-xl">
                 <div>
-                    <span class="block text-[11px] text-slate-500 font-medium">Rentang Nilai</span>
+                    <span class="block text-[11px] text-slate-500 font-medium">Baik</span>
                     <span class="font-bold text-slate-800 font-mono text-sm">4,00 – 4,49</span>
                 </div>
                 <span class="px-2.5 py-1 bg-emerald-100 text-emerald-800 text-xs font-bold rounded-lg border border-emerald-200">
@@ -94,7 +94,7 @@
 
             <div class="flex items-center justify-between px-3.5 py-2.5 bg-amber-50/50 border border-amber-200 rounded-xl">
                 <div>
-                    <span class="block text-[11px] text-slate-500 font-medium">Rentang Nilai</span>
+                    <span class="block text-[11px] text-slate-500 font-medium">Cukup</span>
                     <span class="font-bold text-slate-800 font-mono text-sm">3,50 – 3,99</span>
                 </div>
                 <span class="px-2.5 py-1 bg-amber-100 text-amber-800 text-xs font-bold rounded-lg border border-amber-200">
@@ -104,7 +104,7 @@
 
             <div class="flex items-center justify-between px-3.5 py-2.5 bg-amber-50/50 border border-amber-200 rounded-xl">
                 <div>
-                    <span class="block text-[11px] text-slate-500 font-medium">Rentang Nilai</span>
+                    <span class="block text-[11px] text-slate-500 font-medium">Kurang</span>
                     <span class="font-bold text-slate-800 font-mono text-sm">&lt; 3,50</span>
                 </div>
                 <span class="px-2.5 py-1 bg-amber-100 text-amber-800 text-xs font-bold rounded-lg border border-amber-200">
@@ -143,6 +143,7 @@
                         <th class="py-4 px-4 text-center bg-purple-50 font-bold text-purple-950">
                             Skor (Yi)
                         </th>
+                        <th class="py-4 px-4 text-center">Predikat</th>
                         <th class="py-4 px-4 text-center">Kategori</th>
                         <th class="py-4 px-6 text-center">Aksi</th>
                     </tr>
@@ -187,6 +188,19 @@
                             <!-- Skor Akhir -->
                             <td class="py-4 px-4 text-center font-bold text-purple-700 bg-purple-50/50 font-mono text-base">
                                 {{ $row['is_evaluated'] ? number_format($row['grand_total'], 3) : '-' }}
+                            </td>
+                            <td class="py-4 px-4 text-center font-bold text-purple-700 font-mono text-base">
+                            @if($row['is_evaluated'])
+                                @if($row['grand_total'] <= 5 && $row['grand_total'] >= 4.5)
+                                    Sangat Baik
+                                @elseif($row['grand_total'] <= 4.499 && $row['grand_total'] >= 4)
+                                    Baik
+                                @elseif($row['grand_total'] <= 3.99 && $row['grand_total'] >= 3.5)
+                                    Cukup
+                                @else
+                                    Kurang
+                                @endif
+                            @endif    
                             </td>
 
                             <!-- Kategori Rekomendasi -->
