@@ -153,6 +153,9 @@
                             Skor Akhir (Yi)
                         </th>
                         <th class="py-2.5 px-3 border border-slate-300 text-center font-bold w-28">
+                            Predikat
+                        </th>
+                        <th class="py-2.5 px-3 border border-slate-300 text-center font-bold w-28">
                             Kategori
                         </th>
                     </tr>
@@ -187,6 +190,20 @@
                             <td class="py-2.5 px-3 border border-slate-300 text-center font-bold text-slate-900 bg-slate-50/50">
                                 {{ number_format($row['grand_total'], 3) }}
                             </td>
+                            <td class="py-4 px-4 text-center font-bold font-mono text-xs">
+                            @if($row['is_evaluated'])
+                                @if($row['grand_total'] <= 5 && $row['grand_total'] >= 4.5)
+                                    Sangat Baik
+                                @elseif($row['grand_total'] <= 4.499 && $row['grand_total'] >= 4)
+                                    Baik
+                                @elseif($row['grand_total'] <= 3.99 && $row['grand_total'] >= 3.5)
+                                    Cukup
+                                @else
+                                    Kurang
+                                @endif
+                            @endif    
+                            </td>
+                            
                             <td class="py-2.5 px-3 border border-slate-300 text-center font-bold {{ ($row['kategori'] ?? '') === 'Pelatihan' ? 'text-emerald-700' : 'text-amber-700' }}">
                                 {{ $row['kategori'] ?? '-' }}
                             </td>

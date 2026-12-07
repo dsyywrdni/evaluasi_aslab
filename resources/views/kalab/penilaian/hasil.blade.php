@@ -49,6 +49,7 @@
                             Skor Akhir (Yi)
                         </th>
                         <th class="py-4 px-6 text-center">Kategori</th>
+                        <th class="py-4 px-6 text-center">Predikat</th>
                         <th class="py-4 px-6 text-center w-36">Aksi</th>
                     </tr>
                 </thead>
@@ -96,18 +97,31 @@
                             <td class="py-4 px-6 text-center bg-purple-50/40 font-bold text-purple-700 text-base">
                                 {{ $row['is_evaluated'] ? number_format($row['grand_total'], 3) : '-' }}
                             </td>
+                            <td class="py-4 px-4 text-center font-bold text-purple-700 font-mono text-base">
+                            @if($row['is_evaluated'])
+                                @if($row['grand_total'] <= 5 && $row['grand_total'] >= 4.5)
+                                    Sangat Baik
+                                @elseif($row['grand_total'] <= 4.499 && $row['grand_total'] >= 4)
+                                    Baik
+                                @elseif($row['grand_total'] <= 3.99 && $row['grand_total'] >= 3.5)
+                                    Cukup
+                                @else
+                                    Kurang
+                                @endif
+                            @endif    
+                            </td>
 
                             <!-- Kategori Rekomendasi -->
                             <td class="py-4 px-6 text-center whitespace-nowrap">
                                 @if($row['is_evaluated'] && !empty($row['kategori']))
-                                    @if($row['kategori'] === 'Pengembangan')
-                                        <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 text-emerald-700 text-xs font-bold rounded-full border border-emerald-200">
-                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                                            Pengembangan
-                                        </span>
-                                    @else
+                                    @if($row['kategori'] === 'Pembinaan')
                                         <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-50 text-amber-700 text-xs font-bold rounded-full border border-amber-200">
                                             <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                                            Pembinaan
+                                        </span>
+                                    @else
+                                        <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 text-emerald-700 text-xs font-bold rounded-full border border-emerald-200">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                                             Pelatihan
                                         </span>
                                     @endif
