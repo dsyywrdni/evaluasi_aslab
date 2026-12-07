@@ -21,6 +21,64 @@
         </div>
     </div>
 
+    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-xl bg-purple-100 flex items-center justify-center text-purple-700 shrink-0">
+                <i data-lucide="info" class="w-4 h-4"></i>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold text-purple-950 uppercase tracking-wide">
+                    Keterangan Rentang Nilai Akhir & Kategori Evaluasi
+                </h4>
+                <p class="text-xs text-slate-500">
+                    Klasifikasi hasil evaluasi untuk pembinaan dan pengembangan asisten laboratorium:
+                </p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+            <div class="flex items-center justify-between px-3.5 py-2.5 bg-emerald-50/50 border border-emerald-200 rounded-xl">
+                <div>
+                    <span class="block text-[11px] text-slate-500 font-medium">Sangat Baik</span>
+                    <span class="font-bold text-slate-800 font-mono text-sm">4,50 – 5,00</span>
+                </div>
+                <span class="px-2.5 py-1 bg-emerald-100 text-emerald-800 text-xs font-bold rounded-lg border border-emerald-200">
+                    Pelatihan
+                </span>
+            </div>
+
+            <div class="flex items-center justify-between px-3.5 py-2.5 bg-emerald-50/50 border border-emerald-200 rounded-xl">
+                <div>
+                    <span class="block text-[11px] text-slate-500 font-medium">Baik</span>
+                    <span class="font-bold text-slate-800 font-mono text-sm">4,00 – 4,49</span>
+                </div>
+                <span class="px-2.5 py-1 bg-emerald-100 text-emerald-800 text-xs font-bold rounded-lg border border-emerald-200">
+                    Pelatihan
+                </span>
+            </div>
+
+            <div class="flex items-center justify-between px-3.5 py-2.5 bg-amber-50/50 border border-amber-200 rounded-xl">
+                <div>
+                    <span class="block text-[11px] text-slate-500 font-medium">Cukup</span>
+                    <span class="font-bold text-slate-800 font-mono text-sm">3,50 – 3,99</span>
+                </div>
+                <span class="px-2.5 py-1 bg-amber-100 text-amber-800 text-xs font-bold rounded-lg border border-amber-200">
+                    Pembinaan 
+                </span>
+            </div>
+
+            <div class="flex items-center justify-between px-3.5 py-2.5 bg-amber-50/50 border border-amber-200 rounded-xl">
+                <div>
+                    <span class="block text-[11px] text-slate-500 font-medium">Kurang</span>
+                    <span class="font-bold text-slate-800 font-mono text-sm">&lt; 3,50</span>
+                </div>
+                <span class="px-2.5 py-1 bg-amber-100 text-amber-800 text-xs font-bold rounded-lg border border-amber-200">
+                    Pembinaan
+                </span>
+            </div>
+        </div>
+    </div>
+
     <!-- Tabel Ranking Dinamis -->
     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="px-6 py-4 border-b border-slate-100 bg-purple-50/50">
@@ -109,7 +167,7 @@
                                     Kurang
                                 @endif
                             @endif    
-                            </td>
+                            </td>   
 
                             <!-- Kategori Rekomendasi -->
                             <td class="py-4 px-6 text-center whitespace-nowrap">
