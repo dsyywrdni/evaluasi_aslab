@@ -188,12 +188,8 @@ trait HandlesPenilaian
                 array_push($headingRow, $subKritName);
             }
         }
-          dd([
-            'PHP_VERSION' => PHP_VERSION,
-            'PHP_INT_SIZE' => PHP_INT_SIZE,
-            'PHP_INT_MAX' => PHP_INT_MAX,
-        ]);
+      
 
-        return Excel::download(new EvaluasiExport($headingRow), 'format_evaluasi.csv');
+        return Excel::download(new EvaluasiExport($headingRow), 'format_evaluasi.xlsx');
     }
 }
