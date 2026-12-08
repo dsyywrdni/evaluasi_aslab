@@ -15,7 +15,8 @@ class AslabImport implements ToModel, WithHeadingRow
         return new User([
             //
             "name" => $row["nama"],
-            "email" => str_replace(" ", "", $row["nama"]) . "@wicida.ac.id",
+            "nim" => $row["nim"],
+            "email" => str_replace(" ", "", $row["nim"]) . "@wicida.ac.id",
             "password" => Hash::make("12345678"),
             "kode_asisten" => "A" . $row["no"],
             "role" => "aslab",
